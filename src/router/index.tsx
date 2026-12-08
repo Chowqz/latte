@@ -11,6 +11,8 @@ import ClassComponent from '~/pages/SetState/classComponent'
 import FunComponent from '~/pages/SetState/FunComponent'
 import ReduxDemo from '~/pages/ReduxDemo'
 import ReactEvent from '~/pages/ReactEvent'
+import MyStore from '~/pages/MyStore/MyStoreDemo'
+import InputNumberDemo from '~/pages/InputNumberDemo'
 
 export interface RouteItem {
   name: string
@@ -152,6 +154,14 @@ export const genRouteMap = () => {
     {
       path: '/react-event',
       element: <ReactEvent />,
+    },
+    {
+      path: '/my-store',
+      element: <MyStore />,
+    },
+    {
+      path: '/input-number',
+      element: <InputNumberDemo />,
     },
     {
       path: '*',
