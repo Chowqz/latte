@@ -1,3 +1,4 @@
+/* eslint-disable */
 // deepClone
 // 借鉴 https://juejin.cn/post/6844903929705136141?searchId=202405131834407BB41E05016F53158815
 
@@ -156,6 +157,26 @@ function deepClone(data, map = new WeakMap()) {
     })
   }
   return data
+}
+
+function simpleClone(target, map = new WeakMap()) {
+  if (target === null || typeof target !== 'object') {
+    return target
+  }
+
+  if (map.get(target)) {
+    return target
+  }
+
+  const cloneTarget = Array.isArray(target) ? new Array(target.length) : {}
+
+  map.set(target, cloneTarget)
+
+  for (const [key, val] of Object.entries(target)) {
+    cloneTarget[key] = simpleClone(val, map)
+  }
+
+  return cloneTarget
 }
 
 const map = new Map()

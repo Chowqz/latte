@@ -73,7 +73,7 @@ const Item = (props: { val: number; index: number; update: any }) => {
   console.log(props.val)
 
   const update = () => {
-    props.update(prev => {
+    props.update((prev: any) => {
       prev[props.index]++
       return [...prev]
     })

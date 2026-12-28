@@ -1,4 +1,4 @@
-// ajax
+// 实现ajax
 
 const objToStr = (obj = {}) => {
   return Object.entries(obj)
