@@ -1,7 +1,7 @@
-// instanceof
+// 手写instanceof
 
 const myInstanceof = (left, right) => {
-  let leftProto = left.__proto__
+  let leftProto = Object.getPrototypeOf(left)
   while (true) {
     if (leftProto === null) {
       return false
@@ -9,7 +9,7 @@ const myInstanceof = (left, right) => {
     if (leftProto === right.prototype) {
       return true
     }
-    leftProto = leftProto.__proto__
+    leftProto = Object.getPrototypeOf(leftProto)
   }
 }
 

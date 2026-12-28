@@ -1,4 +1,5 @@
 /* eslint-disable  */
+// 防抖/节流
 
 export const debounce = (fn, delay, immediate) => {
   let timer = null

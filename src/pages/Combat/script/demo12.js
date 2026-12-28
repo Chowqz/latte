@@ -1,35 +1,39 @@
 // promoise并发控制
 
-const asyncPool = async (taskList, limit) => {
-  const result = []
-  const taskPool = []
-  let i = 0
-
-  const execFn = async (task, index) => {
-    try {
-      const res = await task()
-      result[index] = res
-      if (i < taskList.length) {
-        const newTask = execFn(taskList[i], i)
-        i++
-        return newTask
+function limitRunTask(taskList, n) {
+  return new Promise((resolve, reject) => {
+    let index = 0
+    let running = 0
+    let finish = 0
+    let failed = false
+    const result = new Array(taskList.length)
+    function run() {
+      if (failed) {
+        return
       }
-    } catch (err) {
-      result[index] = err
-      if (i < taskList.length) {
-        const newTask = execFn(taskList[i], i)
-        i++
-        return newTask
+      if (finish === taskList.length) {
+        resolve(result)
+        return
+      }
+      while (running < n && index < taskList.length) {
+        running++
+        let currentIndex = index++
+        Promise.resolve(taskList[currentIndex]()).then(
+          value => {
+            result[currentIndex] = value
+            running--
+            finish++
+            run()
+          },
+          err => {
+            failed = true
+            reject(err)
+          },
+        )
       }
     }
-  }
-  while (i < limit && i < taskList.length) {
-    taskPool.push(execFn(taskList[i], i))
-    i++
-  }
-  console.log(taskPool)
-  await Promise.all(taskPool)
-  return result
+    run()
+  })
 }
 
 const taskList = [1, 2, 3, 4, 5].map(item => {
@@ -52,7 +56,7 @@ const taskList = [1, 2, 3, 4, 5].map(item => {
   }
 })
 
-asyncPool(taskList, 10)
+limitRunTask(taskList, 10)
   .then(res => {
     console.log(res)
   })

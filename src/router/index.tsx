@@ -6,11 +6,14 @@ import Login from '~/pages/Login'
 import NotFound from '~/pages/NotFound'
 import LazyLoad from '~/pages/LazyLoad'
 import Combat from '~/pages/Combat'
+import Algo from '~/pages/Algo'
 import TouchEventDelay from '~/pages/TouchEventDelay'
 import ClassComponent from '~/pages/SetState/classComponent'
 import FunComponent from '~/pages/SetState/FunComponent'
 import ReduxDemo from '~/pages/ReduxDemo'
 import ReactEvent from '~/pages/ReactEvent'
+import MyStore from '~/pages/MyStore/MyStoreDemo'
+// import VirtualScroll from '~/pages/VirtualScroll'
 
 export interface RouteItem {
   name: string
@@ -89,6 +92,12 @@ export const RouteConfig: RouteItem[] = [
     ],
     isMenuItem: true,
   },
+  {
+    name: 'RequestAnimationFrame',
+    path: '/request-animation-frame',
+    component: './pages/RequestAnimationFrame',
+    isMenuItem: true,
+  },
 ]
 
 const getRoutes = (routes: RouteItem[]) => {
@@ -128,6 +137,10 @@ export const genRouteMap = () => {
       element: <Combat />,
     },
     {
+      path: '/algo',
+      element: <Algo />,
+    },
+    {
       path: '/touch-event-delay',
       element: <TouchEventDelay />,
     },
@@ -147,6 +160,14 @@ export const genRouteMap = () => {
       path: '/react-event',
       element: <ReactEvent />,
     },
+    {
+      path: '/my-store',
+      element: <MyStore />,
+    },
+    // {
+    //   path: '/virtual-scroll',
+    //   element: <VirtualScroll />,
+    // },
     {
       path: '*',
       element: <NotFound />,

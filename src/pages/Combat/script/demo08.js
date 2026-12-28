@@ -1,5 +1,5 @@
 /* eslint-disable */
-// forEach/map/filter/some/every/reduce
+// 手写forEach/map/filter/some/every/reduce
 
 Array.prototype.myForEach = function (fn, thisValue) {
   const arr = this
